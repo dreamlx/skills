@@ -1,0 +1,38 @@
+{
+  "name": "claude-toolkit",
+  "owner": {
+    "name": "DreamLinx"
+  },
+  "plugins": [
+    {
+      "name": "meta-lens",
+      "description": "Multi-perspective review — persona lens (qa/grump/pruner/heir/skeptic/frugal) surfaces tensions in any artifact, no fixes proposed.",
+      "source": {
+        "source": "github",
+        "repo": "dreamlx/meta-lens"
+      },
+      "strict": false,
+      "category": "review"
+    },
+    {
+      "name": "whatsup",
+      "description": "Compact recall panel that rehydrates an agent session after you've been away — where you stopped, next action, open loops.",
+      "source": {
+        "source": "github",
+        "repo": "dreamlx/whatsup"
+      },
+      "strict": false,
+      "category": "session"
+    },
+    {
+      "name": "test-design-expert",
+      "description": "TDD test-case design — four-quadrant acceptance, test-pyramid design, Red-Green-Refactor rhythm.",
+      "source": {
+        "source": "github",
+        "repo": "dreamlx/test-design-expert"
+      },
+      "strict": false,
+      "category": "testing"
+    }
+  ]
+}
