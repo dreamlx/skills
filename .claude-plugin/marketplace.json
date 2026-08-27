@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "meta-lens",
-      "description": "Multi-perspective review — persona lens (qa/grump/pruner/heir/skeptic/frugal) surfaces tensions in any artifact, no fixes proposed.",
+      "description": "多视角审视任意产出物（文档/方案/代码/决策）：sub-agent 挑出矛盾、点破风险、留问题给你，不给修法。",
       "source": {
         "source": "github",
         "repo": "dreamlx/meta-lens"
@@ -16,7 +16,7 @@
     },
     {
       "name": "whatsup",
-      "description": "Compact recall panel that rehydrates an agent session after you've been away — where you stopped, next action, open loops.",
+      "description": "回来一眼接上现场——正在做什么、停在哪、下一步、什么事还开着、什么已经定了。",
       "source": {
         "source": "github",
         "repo": "dreamlx/whatsup"

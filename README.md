@@ -16,7 +16,7 @@ claude plugin install meta-lens@claude-toolkit
 | Plugin | 一句话 | 适用 |
 |---|---|---|
 | `meta-lens` | 多视角审视——戴 persona 镜（qa/grump/pruner/heir/skeptic/frugal）暴露 artifact 张力，不给修订方案 | 任何产出物的 review |
-| `whatsup` | 离开后回访 session 的 recall 面板：停在哪、下一步、开放回路 | 长任务中断恢复 |
+| `whatsup` | 回来一眼接上现场：停在哪、下一步、什么事还开着、什么已定 | 长任务中断恢复 |
 | `test-design-expert` | TDD 测试用例设计：四象限验收 + 测试金字塔 + Red-Green-Refactor 节奏 | 开发任务 |
 
 ## Code 工具链（loomgraph / codeindex 协作者）
