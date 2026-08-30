@@ -1,0 +1,11 @@
+{
+  "name": "test-design-expert",
+  "description": "TDD test-case design expert — four-quadrant acceptance, systematic test-pyramid design, and Red-Green-Refactor execution rhythm.",
+  "version": "2.3.0",
+  "author": {
+    "name": "DreamLinx"
+  },
+  "homepage": "https://github.com/dreamlx/skills/tree/main/skills/test-design-expert",
+  "repository": "https://github.com/dreamlx/skills",
+  "keywords": ["tdd", "testing", "test-design", "skill"]
+}

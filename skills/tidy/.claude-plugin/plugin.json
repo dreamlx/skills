@@ -1,0 +1,11 @@
+{
+  "name": "tidy",
+  "description": "整理 repo——连续工作后的收尾清理，inventory 先行、删除需确认、判据固化，per-repo manifest 驱动。",
+  "version": "0.1.0",
+  "author": {
+    "name": "DreamLinx"
+  },
+  "homepage": "https://github.com/dreamlx/skills/tree/main/skills/tidy",
+  "repository": "https://github.com/dreamlx/skills",
+  "keywords": ["cleanup", "hygiene", "skill"]
+}

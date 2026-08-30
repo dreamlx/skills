@@ -1,0 +1,11 @@
+{
+  "name": "truth-recon",
+  "description": "遗留系统重构的\"重建真相\"程序——证据普查、执行点账本、判别实验、往返沉淀，防\"客户端补偿掩盖底层真相\"。",
+  "version": "0.1.0",
+  "author": {
+    "name": "DreamLinx"
+  },
+  "homepage": "https://github.com/dreamlx/skills/tree/main/skills/truth-recon",
+  "repository": "https://github.com/dreamlx/skills",
+  "keywords": ["refactor", "legacy", "evidence", "skill"]
+}

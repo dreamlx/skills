@@ -1,5 +1,5 @@
 {
-  "name": "claude-toolkit",
+  "name": "dreamlx-skills",
   "owner": {
     "name": "DreamLinx"
   },
@@ -7,32 +7,37 @@
     {
       "name": "meta-lens",
       "description": "多视角审视任意产出物（文档/方案/代码/决策）：sub-agent 挑出矛盾、点破风险、留问题给你，不给修法。",
-      "source": {
-        "source": "github",
-        "repo": "dreamlx/meta-lens"
-      },
+      "source": "./skills/meta-lens",
       "strict": false,
       "category": "review"
     },
     {
       "name": "whatsup",
       "description": "回来一眼接上现场——正在做什么、停在哪、下一步、什么事还开着、什么已经定了。",
-      "source": {
-        "source": "github",
-        "repo": "dreamlx/whatsup"
-      },
+      "source": "./skills/whatsup",
       "strict": false,
       "category": "session"
     },
     {
       "name": "test-design-expert",
       "description": "TDD test-case design — four-quadrant acceptance, test-pyramid design, Red-Green-Refactor rhythm.",
-      "source": {
-        "source": "github",
-        "repo": "dreamlx/test-design-expert"
-      },
+      "source": "./skills/test-design-expert",
       "strict": false,
       "category": "testing"
+    },
+    {
+      "name": "truth-recon",
+      "description": "遗留系统重构的\"重建真相\"程序——证据普查、执行点账本、判别实验、往返沉淀，防\"客户端补偿掩盖底层真相\"。",
+      "source": "./skills/truth-recon",
+      "strict": false,
+      "category": "refactor"
+    },
+    {
+      "name": "tidy",
+      "description": "整理 repo——连续工作后的收尾清理，inventory 先行、删除需确认、判据固化，per-repo manifest 驱动。",
+      "source": "./skills/tidy",
+      "strict": false,
+      "category": "hygiene"
     }
   ]
 }

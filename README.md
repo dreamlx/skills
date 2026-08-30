@@ -1,43 +1,54 @@
-# claude-toolkit
+# dreamlx/skills
 
-个人 Claude Code skill 分发 marketplace。每个 skill 是独立 repo，此处只做注册——装哪个取哪个。
-
-## 安装
-
-```bash
-claude plugin marketplace add dreamlx/claude-toolkit
-claude plugin install meta-lens@claude-toolkit
-```
-
-（或在 Claude Code 内：`/plugin marketplace add dreamlx/claude-toolkit` → `/plugin install <name>@claude-toolkit`）
+个人 agent 方法论 skill 集。每个 skill 是一个 `SKILL.md`（markdown + frontmatter），不绑定任何单一 agent —— Claude Code、Codex、自建 agent 均可直接消费。
 
 ## Skills
 
-| Plugin | 一句话 | 适用 |
+| Skill | 一句话 | 触发 |
 |---|---|---|
-| `meta-lens` | 多视角审视——戴 persona 镜（qa/grump/pruner/heir/skeptic/frugal/surveyor）暴露 artifact 张力，不给修订方案 | 任何产出物的 review |
-| `whatsup` | 回来一眼接上现场：停在哪、下一步、什么事还开着、什么已定 | 长任务中断恢复 |
-| `test-design-expert` | TDD 测试用例设计：四象限验收 + 测试金字塔 + Red-Green-Refactor 节奏 | 开发任务 |
-| `truth-recon` | 遗留重构"重建真相"程序——证据普查→执行点账本→判别实验（绕开自家客户端问底层）→fixture 沉淀，防客户端补偿掩盖底层真相 | 参考实现不可信 + 执行分层 + 底层独立演进的重构/移植 |
+| [meta-lens](skills/meta-lens/) | 多视角审视产出物：挑矛盾、点破风险、留问题，不给修法 | user-invoked |
+| [whatsup](skills/whatsup/) | 回来一眼接上现场：正在做什么、停在哪、下一步 | user-invoked |
+| [test-design-expert](skills/test-design-expert/) | TDD test-case design：四象限验收、测试金字塔、RGR 节奏 | model-invoked |
+| [truth-recon](skills/truth-recon/) | 遗留重构"重建真相"：证据普查、执行点账本、判别实验 | user-invoked |
+| [tidy](skills/tidy/) | repo 收尾清理：inventory 先行、删除需确认、per-repo manifest | user-invoked |
 
-## Code 工具链（loomgraph / codeindex 协作者）
+Skill 正文为中文；frontmatter 的 `description` 同中文。不打算提供英文版——受众是中文团队与协作者。
 
-`codeindex-claude` 有自己的 marketplace，不在此注册：
+## 安装
+
+### Claude Code（plugin / marketplace 通道）
 
 ```bash
-claude plugin marketplace add dreamlx/codeindex-claude
-claude plugin install codeindex@codeindex-claude
+claude plugin marketplace add dreamlx/skills
+claude plugin install <skill-name>@dreamlx-skills   # e.g. meta-lens@dreamlx-skills
 ```
 
-要求 `ai-codeindex` CLI 在 PATH 上：`pipx install ai-codeindex`。
+### Codex 及其他 agent（`~/.agents/skills/` 通道）
 
-## 推荐 MCP 配置（各自添加，部分需自己的 key）
+`npx skills add dreamlx/skills` 按需选装；或手动：
 
-| Server | 添加 | 说明 |
-|---|---|---|
-| serena | `claude mcp add serena -- serena-mcp-server`(按其 README) | 符号级代码导航，与 codeindex 互补 |
-| context7 | `claude mcp add context7 -- npx -y @upstash/context7-mcp` | 库官方文档查询 |
-| tavily / anysearch / morph | 需各自的 API key | 个人 key 不随 toolkit 分发 |
-| playwright | 不装 MCP | 用 playwright skill（CLI 版）：`npx skills add` 安装 |
+```bash
+git clone https://github.com/dreamlx/skills.git
+cp -R skills/skills/<name> ~/.agents/skills/<name>
+```
 
-安装完 serena 后在其项目目录执行 onboarding，见 serena 项目文档。
+### 自建 agent / 手动消费
+
+`skills/<name>/SKILL.md` 即本体，frontmatter 含 name / description / user_invocable，正文是完整指令。直接读取或拷贝，无其他依赖。
+
+## 结构约定
+
+```
+skills/<name>/SKILL.md              # skill 本体，agent-neutral
+skills/<name>/*.md                  # 附属文档（DESIGN/CHANGELOG/templates 等）
+skills/<name>/.claude-plugin/       # Claude Code marketplace 元数据，其他 agent 无视即可
+.claude-plugin/marketplace.json     # Claude Code marketplace 注册表
+```
+
+`.claude-plugin/` 目录是 Claude Code 专属的打包元数据，对其他 agent 是惰性文件——skill 的全部语义在 `SKILL.md` 里。
+
+## 维护
+
+- 新增 skill = 建 `skills/<name>/` + 在 `marketplace.json` 加一条（同 repo 一个 PR，不存在漏注册窗口）。
+- 本地开发：`~/.claude/skills/<name>` symlink 指向本 repo 的 `skills/<name>/`，改动即生效。
+- 历史：本 repo 前身是 `claude-toolkit`（纯指针 marketplace）+ 4 个独立 skill repo（已 archive）。各 skill 的 git 历史留在对应 archive repo。
