@@ -1,7 +1,7 @@
 ---
 name: test-design-expert
 description: TDD测试用例设计专家 - 四象限验收 + 系统化测试金字塔设计 + Red-Green-Refactor 执行节奏
-user_invocable: true
+user-invocable: false
 ---
 
 # Test Design Expert v2.3

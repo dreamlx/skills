@@ -1,7 +1,6 @@
 ---
 name: meta-lens
 description: 多视角审视任意产出物（文档/方案/代码/决策）：sub-agent 挑出矛盾、点破风险、留问题给你，不给修法。适合直觉"哪里不对劲"、或定稿前想被挑战时。
-user_invocable: true
 ---
 
 # Meta-Lens v1 MVP

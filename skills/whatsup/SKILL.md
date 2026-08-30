@@ -1,7 +1,6 @@
 ---
 name: whatsup
 description: 回来一眼接上现场——一个框告诉你正在做什么、停在哪、下一步、什么事还开着、什么已经定了。当用户说 "what's up"、"where did we stop"、"到哪了"、"接着弄"，或输入 /whatsup 时使用。
-user_invocable: true
 ---
 
 # Recall Panel
