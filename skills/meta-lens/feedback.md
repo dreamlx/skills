@@ -329,3 +329,16 @@ n=10 时(再攒 5 条)。重点观察:
 ### 下次复盘触发
 
 n_feedback=10 条，或 JSONL 月增量 >40 次（频率异常信号——若出现说明批量使用成为常态，"开放张力"需裁决）。
+
+### 2026-08-31 · surveyor 首战(HEXFORCE-RN R8 复盘)— 首个推翻已合并修复的使用
+
+- **触发场景**:R8 硬件反馈批次(guest 面板刷新链修复 PR #117 + 执行点账本回填)交付后,`/meta-lens surveyor` 审视"R8 诊断与 AUTH_ENFORCEMENT_MATRIX 回填"
+- **persona**:surveyor(v1.1 新增,设计动机即出自该项目 R6–R7;此为首战)
+- **输出**:2 张力 — ①count 措辞越界:R6 弱观测("0x00 时未挡")被写成强假设("锁读 count 字节"),"读/无视"两假设未分离;②unlockUid='101' 安全边界无证据层:"uid 1–100"只是客户端分配约定,固件 uid 空间未知(USB 指纹 uid 由固件分配)
+- **用户评价**:"2个都处理" — 全接受
+- **后续行动**:张力 2 **直接推翻已 merge 的修复**('101' → 'owner',PR #118);张力 1 账本行 1/5 措辞降级、行 2 置信降中
+- **方法论信号**:
+  1. **surveyor × truth-recon 联动成立**:建"防跨层推断账本"的作者,自己填格时仍越界 — 作者 bias 连防越界账本本身都防不住,独立 sub-agent 抓到了。DESIGN.md 决策 12 的观测点(联动频率)首个数据点为正
+  2. **green tests ≠ 安全边界已证**:696 green 测的是"tap 被挡",不是 uid 碰撞面 — surveyor 恰好审在测试够不着的地方
+  3. **非数字 sentinel 优于数值哨兵**:'owner' 不依赖任何未验证数值范围(结构性安全);但落地前必须全链路消费核验 — 本例 Java 存量端 `Integer.parseInt(unlockUid)` 差点是崩溃点,实查有 NFE try-catch(LogAdapter.resolveLegacySlot)才放行
+  4. **验证标注环节增值**:主对话核验时抓出比 sub-agent 论证更尖锐的事实(uid 1–100 的出处是 AccessKeyService.ts:160 客户端约定 + USB uid 由固件分配)— sub-agent 无代码访问权,editor 层补刀符合决策 11 分工
