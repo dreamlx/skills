@@ -28,7 +28,7 @@ CLAUDE.md 可为 untracked(codeindex 模式)——私有判据放 untracked CLAU
 
 ### A. git 层
 - `git branch --merged master` 本地已合并 → 候选删(保留 master/main)
-- 远端:已合并 origin/* + stale tracking(`git remote prune origin --dry-run`)
+- 远端:已合并 origin/* + stale tracking(`git remote prune origin --dry-run`)。**远端清点不依赖本地 refs**:`git branch -r` 看不到无本地 tracking ref 的远端分支(GitHub 端存在但本地从未 fetch 过,2026-08-31 lh-enterprise /tidy 实证漏掉 2 个),清点用 `git ls-remote --heads origin`,再按落地判据逐个查
 - 未合并分支:**先查内容是否已通过其他路径进 master**(关键文件在不在 + `git diff --stat master <branch>` 方向:删多增少 = master 领先 = 已落地)——squash/多路径合流 repo 里 `--merged` 不够。确已落地 → 建议删;真未落地 → 列 log + 最后 commit 日期,标"待用户决定"
 - worktree:`git worktree list`,孤儿/过期列出
 - stash:`git stash list` 超 5 条且最老 >30 天 → 列出待清。**`git stash list` 的条数 ≠ 有用 stash 数**:`git stash` 对"无变化"也建空 stash(工作树与 HEAD 一致时 stash,产出的 stash diff 为空)。inventory 时逐条 `git diff stash@{n}^ stash@{n} --stat` 验非空,diff 空的空 stash 直接列入删除候选(不查内容落不落地)
