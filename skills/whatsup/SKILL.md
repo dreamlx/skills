@@ -60,7 +60,7 @@ The label appears once per section; continuation, wrapped, and extra lines use t
   - `?` — a question you raised that hasn't been answered (often *why* the session was paused).
   - `□` — a thread started but not finished (TODO, half-written code path, deferred edge case).
 - **decided** — settled context, the anti-rework section. Two markers:
-  - `✓` — a decision already made (so it isn't relitigated).
+  - `✓` — a decision already made, + why in a few words (so it isn't relitigated or overturned on a whim).
   - `✗` — an approach tried and dropped, with the reason in a few words (so it isn't retried).
 - **state** — the **physical workspace** state to restore into: branch, count of dirty/modified files, and the test/build signal (`1 test ✗`, `build ✓`, `lint clean`). Ground these in what actually happened this session; omit any part you can't ground. No progress percentage — recall is about the workspace, not an abstract number.
 - **recent** — concrete things that happened (an `action`, `progress`, or notable observation). Newest first. Keep it short (≤ 4 entries) — `OPEN` and `DECIDED` carry the load; `recent` is just the trail. `when` = relative time (`just now`, `Nm ago`, `Nh ago`, `Nd ago`); omit it for an entry you can't ground.
@@ -87,7 +87,7 @@ The label appears once per section; continuation, wrapped, and extra lines use t
 │ OPEN    ? 401 retry policy — asked you, no answer      │
 │         □ refresh-failure fallback not written         │
 ├────────────────────────────────────────────────────────┤
-│ DECIDED ✓ tokens in keychain, not localStorage         │
+│ DECIDED ✓ tokens in keychain, not localStorage (XSS)   │
 │         ✗ dropped silent-iframe refresh (CORS)         │
 ├────────────────────────────────────────────────────────┤
 │ STATE   auth-refresh · 3 files dirty · 1 test ✗        │
