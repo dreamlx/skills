@@ -1,0 +1,11 @@
+{
+  "name": "comment-audit",
+  "description": "逐条普查代码注释,按处置动作四分类:赘述/过时→删,借口式注释→删+开 issue 修取巧实现,决策记录→移入 ADR。",
+  "version": "1.0.0",
+  "author": {
+    "name": "DreamLinx"
+  },
+  "homepage": "https://github.com/dreamlx/skills/tree/main/skills/comment-audit",
+  "repository": "https://github.com/dreamlx/skills",
+  "keywords": ["audit", "comments", "agent-hygiene", "skill"]
+}

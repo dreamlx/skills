@@ -11,6 +11,7 @@
 | [test-design-expert](skills/test-design-expert/) | TDD test-case design：四象限验收、测试金字塔、RGR 节奏 | model-invoked |
 | [truth-recon](skills/truth-recon/) | 遗留重构"重建真相"：证据普查、执行点账本、判别实验 | user-invoked |
 | [tidy](skills/tidy/) | repo 收尾清理：inventory 先行、删除需确认、per-repo manifest | user-invoked |
+| [comment-audit](skills/comment-audit/) | 注释普查四分类：赘述/过时→删，借口式→删+开 issue，决策记录→移 ADR | user-invoked |
 
 Skill 正文为中文；frontmatter 的 `description` 同中文。不打算提供英文版——受众是中文团队与协作者。
 

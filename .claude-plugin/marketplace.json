@@ -38,6 +38,13 @@
       "source": "./skills/tidy",
       "strict": false,
       "category": "hygiene"
+    },
+    {
+      "name": "comment-audit",
+      "description": "逐条普查代码注释，按处置动作四分类：赘述/过时→删，借口式→删+开 issue，决策记录→移 ADR。防注释给 hack 办合法户口。",
+      "source": "./skills/comment-audit",
+      "strict": false,
+      "category": "review"
     }
   ]
 }
