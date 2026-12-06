@@ -342,3 +342,59 @@ n_feedback=10 条，或 JSONL 月增量 >40 次（频率异常信号——若出
   2. **green tests ≠ 安全边界已证**:696 green 测的是"tap 被挡",不是 uid 碰撞面 — surveyor 恰好审在测试够不着的地方
   3. **非数字 sentinel 优于数值哨兵**:'owner' 不依赖任何未验证数值范围(结构性安全);但落地前必须全链路消费核验 — 本例 Java 存量端 `Integer.parseInt(unlockUid)` 差点是崩溃点,实查有 NFE try-catch(LogAdapter.resolveLegacySlot)才放行
   4. **验证标注环节增值**:主对话核验时抓出比 sub-agent 论证更尖锐的事实(uid 1–100 的出处是 AccessKeyService.ts:160 客户端约定 + USB uid 由固件分配)— sub-agent 无代码访问权,editor 层补刀符合决策 11 分工
+
+---
+
+## 2026-11-13 · frugal 审视 keyType 翻转批量修复(hexforce-android)— 追溯补录
+
+- **补录来源**: 本次使用未即时记录,2026-12-06 JSONL 基线扫描时发现并回挖会话内容——记录盲区又一例(第一次复盘曾因 JSONL 漏记 77% 修正过聚合表)
+- **触发场景**: keyType 修复影响分析完成后,用户先敲 `/meta-lens`(出面板作 persona 速查),再 `/meta-lens frugal keyType 翻转批量修复`
+- **Persona**: frugal(节俭 founder)· **Target**: 上一轮修复影响分析与建议
+- **Sub-agent 输出摘要**:
+  - 👁 观察: ①文档自己给"不做"定了价(现状"功能正常,标签 cosmetic") ②唯一实锤损失(Sarah 退货)已沉没,其余 26 台 4 天零投诉零同步 ③卖点"一小时内可上线"但 flip-guard 是 sync 路径常驻代码
+  - ⚡ 张力 1: **bundle 搭售**——一次性数据修复(值)+ 永久保险代码(可疑)绑在一起
+  - ⚡ 张力 2: "一小时"卖点 vs 常驻代码的真实成本
+- **用户评价**: 接受——"那就按建议做吧,先验证 flip-guard 安全假设再 TDD 上线"
+- **后续行动**: 全链路执行(枚举 6 个 keyType 写入点→验证 kt1→kt2 降级路径假设→TDD→上线→记 issue)
+- **方法论信号**:
+  1. frugal 第 2 次 sub-agent 使用,**confirmed**——与 06-19(75% refuted)对照出场景画像,见第三次复盘
+  2. 本次 frugal 引用的全部是 target 文档内事实(定价/沉没/常驻),零自产数字——与 06-19 翻车时自产"mock 25:1"形成机制对照
+
+---
+
+## 第三次复盘 — 2026-12-06(触发: comment-audit 立项引出的角色重评估;非字面触发器)
+
+> 距上次复盘 3 个多月。字面触发器(月增 >40 / n_feedback=10)均未响,但四个实质信号先到:frugal 第 2 次真实使用(confirmed)、surveyor 4 次常规化、grump 长期零使用、自动档需求再次冒头。附带发现:**旧 JSONL 已被清理,上次基线(41 次)现仅 ~17 次可复现**——基线自身会衰减,复盘窗口有限。
+
+### 数据盘点(JSONL,2026-08-28 起 38 次真实调用;口径: type=user 且 text 块含 slash 标记,防自污染见新洞察 5)
+
+- **月度**: 09 月 13 / 10 月 16 / 11 月 7 / 12 月前 6 天 2。8 月"周均 3-4"峰值回落为月均 ~10,稳定非加速
+- **persona**(args 可辨 17): qa 6 / surveyor 4 / pruner 2 / heir 2 / skeptic 1 / frugal 1 / 无效 1;bare 21(55%)——bare 机制见新洞察 4;**grump 0**
+- **项目**: HEXFORCE 系 15 / BlueHawkLock 12 / lh 系 7 / DataStreamer 4 —— **HEXFORCE+BHL = 27/38(71%)**,分层/parity 项目成为绝对主场;loomgraph/codeindex 0
+- n_feedback: 本条前 8 条主条目
+
+### 上次(第二次复盘)pending 的裁决
+
+1. **frugal confidence 标注 → 处方精准化,暂不打泛化补丁**。第 2 次使用(11-13)confirmed,与第 1 次(06-19 refuted)机制对照清晰:引 target 内事实时准(2/2: 05-18 追溯 + 11-13),自产工程数字时翻(1/1: 06-19 "mock 25:1")。**待裁决行动项**: frugal prompt 加一行"引用的数字/事实必须来自 target 本身,禁止自产量化断言"——n=2 且两场景不同型,是否落地待拍板
+2. **批量连发时"决策权交还"成本** → 未再现单日 ×6 级连发(最高 10-25 一天跨 3 项目同题批量 4 次),未构成裁决压力,继续观察
+3. **Exit Hatch** → 仍 0 触发。维持"调用预筛"解释
+
+### 新洞察
+
+1. **frugal 是场景错配不是弱 persona**: 战略/endeavor 论证 2/2,工程量化断言 0/1。第一次复盘曾判"该触发 v1.1 confidence 标注"、本次复盘会话中一度预判"等不来第 2 次使用"——两次都错在把单场景样本当 persona 特质。persona 画像要按**场景分桶**,不按 persona 聚合
+2. **surveyor 从首战到常规武器**(4 次,全在 HEXFORCE/BlueHawkLock),决策 12 观测点(与 truth-recon 联动频率)强正。工具生态位进一步聚焦:分层/parity 项目占 71%——persona 集合与项目组合的匹配度在演化,不是 persona 特质在变
+3. **grump 3 个多月零使用**(args 可辨)。两种解释不可分辨:旧基线高估(其 7 次 JSONL 已清不可复核),或 8 月的靶子(流程/规则类文档)产出变少。不删,挂观察点:下次复盘仍 0 则按 renunciation 议收回
+4. **bare 55% 的机制 = 面板当 cheat sheet + 自动档需求**。11-13 会话实锤一例:用户先敲 `/meta-lens` 看面板,再敲带 args 的第二次——bare→args 成对出现。另有 11-16 直接证据:`/meta-lens 看看谁能评估讨论一下目前进展并给规划?`——把工具当"你帮我挑视角"用。这是 DESIGN 挂着的 /roast 自动档的第二个需求信号。**待裁决**: 是否升格进路线(最小形态: bare 调用后 AskUserQuestion 列 persona+一句话推荐,用户一点即走——比全自动 /roast 便宜一级,也顺手解决 cheat sheet 需求)
+5. **JSONL 审计的两个坑**: ①基线衰减——上次 41 次现仅 ~17 次可复现,触发器依赖的月增量数据拖过窗口就没了;②**审计脚本自指污染**——脚本源码里的 grep 模式串会随 Bash command 记录写进本会话 JSONL,被下一次 grep 命中(本次实测 43→48 的虚增全来自此)。对策:模式串拼接构造(`"command-name" + ">/meta-lens"`)+ 过滤 `type=user` 的 text 块(排除 tool_use/tool_result 携带)
+
+### ⚠ 最可疑 framing(交外部 review)
+
+> "grump 退场 + surveyor 常规化 = persona 集合该调整"
+
+args 可辨仅 17/38,bare 里的 AskUserQuestion 形态未被统计(grump 可能藏在 bare 里被选中过);且 3 个月窗口里项目组合本身变了(HEXFORCE/BHL 深入 parity 期,loomgraph/codeindex 静默)——persona 分布可能跟着项目走。用 17 次样本否决任何 persona 都嫌早,样本底座还会继续衰减。
+
+### 下次复盘触发
+
+- 字面: n_feedback=12 主条目,或单月 JSONL 增量 >40
+- **时间兜底(新增,JSONL 衰减教训)**: 距本次 >3 个月即跑,不等字面条件
+- 事件兜底: frugal prompt 处方落地后首次使用 / AskUserQuestion 推荐形态或 /roast 上线 / grump 若仍 0 使用列入收回议程
