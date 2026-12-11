@@ -207,6 +207,10 @@
 
 **落地拆两层**: 概念层进 heir（时间衰减+上下文丢失正是借口式注释危害的场景,heir 原有"过期注释"观察但缺这个判别类别）;pipeline 层独立成 skill `comment-audit`（本 repo）,含生态例外:ponytail: 前缀合法、TODO/FIXME 视同债标记、docstring 不在范围、hack 只开 issue 不顺手修。
 
+### 决策 14: frugal prompt 增加数据出处约束（2026-12-12）
+
+第三次复盘行动项 1,用户拍板落地。依据 frugal 场景分桶画像:引 target 内事实 2/2 confirmed（05-18 IntentSpec 追溯、11-13 keyType 搭售拆解）,自产工程数字 0/1（06-19 "mock 25:1" 75% refuted）。处方从泛化 confidence 标注（决策 10 原案、决策 11 转移到呈现时核验）收窄为一行生成时硬约束:"引用的数字/事实必须来自 target 本身,target 没给就说'未提供量化依据',禁止自产断言"。只砍翻车通道,不动 persona 胆量——遵循决策 10"不要因此过度修正"原则。
+
 ---
 
 ## 2. 故意先不做的事
